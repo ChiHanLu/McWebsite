@@ -1,0 +1,431 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap');
+
+/* Dark Forest Digital Biome Color Palette */
+:root {
+  /* 主背景 - 深夜森林 */
+  --deep-biome-dark: #0F1B0F;
+  /* 次背景 - 深樹蔭 */
+  --forest-canopy: #1A2F1A;
+  /* 強調色 - 螢光森林綠 */
+  --holo-cyan: #4AFF4A;
+  /* 輔助強調色 - 亮綠光 */
+  --luminous-lime: #7FFF7F;
+  /* 深色森林系經典色彩 */
+  --minecraft-gold: #FFD700;
+  --minecraft-red: #FF6B6B;
+  --minecraft-purple: #DA70D6;
+  --minecraft-orange: #FFA500;
+  --emerald-green: #50C878;
+  --redstone-red: #FF4444;
+  --lapis-blue: #4169E1;
+  --forest-dark: #0A1A0A;
+  --leaf-green: #90EE90;
+  --bark-brown: #8B4513;
+  --moss-green: #ADFF2F;
+  --forest-glow: #32CD32;
+  --shadow-green: #2F4F2F;
+  /* 主要文字 - 亮森林白 */
+  --glimmer-white: #F0FFF0;
+  /* 次要文字 - 森林灰 */
+  --stone-grey: #B0C4B0;
+  /* 邊框/分隔線 - 深森林邊 */
+  --tech-grey: #2A4A2A;
+}
+
+@theme inline {
+  /* Background colors */
+  --color-deep-biome-dark: var(--deep-biome-dark);
+  --color-forest-canopy: var(--forest-canopy);
+  
+  /* Accent colors */
+  --color-holo-cyan: var(--holo-cyan);
+  --color-luminous-lime: var(--luminous-lime);
+  
+  /* Text colors */
+  --color-glimmer-white: var(--glimmer-white);
+  --color-stone-grey: var(--stone-grey);
+  --color-tech-grey: var(--tech-grey);
+  
+  /* Typography */
+  --font-heading: 'Exo 2', sans-serif;
+  --font-body: 'Noto Sans TC', sans-serif;
+  --font-mono: 'Roboto Mono', monospace;
+}
+
+/* Base styles for Digital Biome theme */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--deep-biome-dark);
+  color: var(--glimmer-white);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Typography styles */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--glimmer-white);
+  margin: 0;
+  line-height: 1.2;
+}
+
+h1 {
+  font-weight: 600;
+  font-size: 2.5rem;
+  color: var(--holo-cyan);
+  text-shadow: 0 0 8px rgba(0, 255, 240, 0.5);
+}
+
+h2 {
+  font-weight: 500;
+  font-size: 2rem;
+  border-bottom: 2px solid var(--holo-cyan);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-weight: 500;
+  font-size: 1.5rem;
+}
+
+/* Code and data styling */
+code, pre {
+  font-family: var(--font-mono);
+  color: var(--holo-cyan);
+  background: var(--forest-canopy);
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  border: 1px solid var(--tech-grey);
+}
+
+pre {
+  padding: 1rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+/* Links */
+a {
+  color: var(--holo-cyan);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  color: var(--luminous-lime);
+  text-shadow: 0 0 4px rgba(0, 255, 240, 0.3);
+}
+
+/* Glow effects for interactive elements */
+.glow-effect {
+  box-shadow: 0 0 8px rgba(0, 255, 240, 0.5);
+}
+
+.glow-text {
+  text-shadow: 0 0 8px rgba(0, 255, 240, 0.5);
+}
+
+/* Tailwind custom utilities */
+@layer utilities {
+  .bg-deep-biome-dark { background-color: #0F1B0F; }
+  .bg-forest-canopy { background-color: #1A2F1A; }
+  .bg-holo-cyan { background-color: #4AFF4A; }
+  .bg-luminous-lime { background-color: #7FFF7F; }
+  .bg-minecraft-gold { background-color: #FFD700; }
+  .bg-minecraft-red { background-color: #FF6B6B; }
+  .bg-emerald-green { background-color: #50C878; }
+  .bg-leaf-green { background-color: #90EE90; }
+  .bg-forest-dark { background-color: #0A1A0A; }
+  .bg-forest-glow { background-color: #32CD32; }
+  
+  .text-deep-biome-dark { color: #ffffff9e; }
+  .text-forest-canopy { color: #1A2F1A; }
+  .text-holo-cyan { color: #4AFF4A; }
+  .text-luminous-lime { color: #7FFF7F; }
+  .text-minecraft-gold { color: #FFD700; }
+  .text-minecraft-red { color: #FF6B6B; }
+  .text-minecraft-purple { color: #DA70D6; }
+  .text-minecraft-orange { color: #FFA500; }
+  .text-emerald-green { color: #50C878; }
+  .text-redstone-red { color: #FF4444; }
+  .text-lapis-blue { color: #4169E1; }
+  .text-leaf-green { color: #90EE90; }
+  .text-forest-dark { color: #0A1A0A; }
+  .text-bark-brown { color: #8B4513; }
+  .text-forest-glow { color: #32CD32; }
+  .text-glimmer-white { color: #F0FFF0; }
+  .text-stone-grey { color: #B0C4B0; }
+  .text-tech-grey { color: #2A4A2A; }
+  
+  .border-tech-grey { border-color: #2A4A2A; }
+  .border-holo-cyan { border-color: #4AFF4A; }
+  .border-minecraft-gold { border-color: #FFD700; }
+  .border-emerald-green { border-color: #50C878; }
+  .border-leaf-green { border-color: #90EE90; }
+  .border-forest-dark { border-color: #0A1A0A; }
+  .border-forest-glow { border-color: #32CD32; }
+  
+  .hover\:border-holo-cyan:hover { border-color: #4AFF4A; }
+  .hover\:border-minecraft-gold:hover { border-color: #FFD700; }
+  .hover\:text-holo-cyan:hover { color: #4AFF4A; }
+  .hover\:text-luminous-lime:hover { color: #7FFF7F; }
+  .hover\:text-minecraft-gold:hover { color: #FFD700; }
+  .hover\:bg-holo-cyan:hover { background-color: #4AFF4A; }
+  .hover\:bg-minecraft-gold:hover { background-color: #FFD700; }
+  .hover\:bg-tech-grey:hover { background-color: #2A4A2A; }
+  .hover\:bg-deep-biome-dark:hover { background-color: #0F1B0F; }
+  
+  .font-heading { font-family: 'Exo 2', sans-serif; }
+  .font-body { font-family: 'Noto Sans TC', sans-serif; }
+}
+
+/* Card component base styles */
+.card {
+  /* background: var(--forest-canopy); */
+  border: 1px solid var(--tech-grey);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 4px 6px rgba(27, 67, 50, 0.1),
+    0 1px 3px rgba(27, 67, 50, 0.08);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--leaf-green), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(82, 183, 136, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: all 0.6s ease;
+  transform: scale(0);
+}
+
+.card:hover {
+  border-color: var(--holo-cyan);
+  box-shadow: 
+    0 10px 25px rgba(45, 138, 47, 0.15),
+    0 6px 12px rgba(45, 138, 47, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transform: translateY(-4px) scale(1.02);
+  background: linear-gradient(135deg, var(--forest-canopy) 0%, rgba(253, 255, 252, 0.95) 100%);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Button base styles */
+.btn-primary {
+  background: transparent;
+  border: 2px solid var(--minecraft-gold);
+  color: var(--minecraft-gold);
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 0 4px 12px rgba(212, 184, 90, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-primary:hover {
+  background: var(--minecraft-gold);
+  color: var(--forest-canopy);
+  box-shadow: 0 8px 25px rgba(212, 184, 90, 0.4);
+  transform: translateY(-2px) scale(1.02);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 2px solid var(--emerald-green);
+  color: var(--emerald-green);
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 0 4px 12px rgba(39, 174, 96, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-secondary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-secondary:hover::before {
+  left: 100%;
+}
+
+.btn-secondary:hover {
+  background: var(--emerald-green);
+  color: var(--forest-canopy);
+  box-shadow: 0 8px 25px rgba(39, 174, 96, 0.4);
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* Input styles */
+input, textarea, select {
+  background: var(--deep-biome-dark);
+  border: 1px solid var(--tech-grey);
+  color: var(--glimmer-white);
+  padding: 0.75rem;
+  border-radius: 4px;
+  font-family: var(--font-body);
+  transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--holo-cyan);
+  box-shadow: 0 0 8px rgba(0, 255, 240, 0.3);
+}
+
+/* Slide-in Animation Effects */
+.slide-in-left {
+  opacity: 0;
+  transform: translateX(-100px);
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.slide-in-right {
+  opacity: 0;
+  transform: translateX(100px);
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.slide-in-up {
+  opacity: 0;
+  transform: translateY(100px);
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.slide-in-down {
+  opacity: 0;
+  transform: translateY(-100px);
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.fade-in {
+  opacity: 0;
+  transition: all 1s ease-in-out;
+}
+
+.zoom-in {
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.rotate-in {
+  opacity: 0;
+  transform: rotate(-180deg) scale(0.5);
+  transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.bounce-in {
+  opacity: 0;
+  transform: scale(0.3);
+  transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Animate-in state */
+.slide-in-left.animate-in,
+.slide-in-right.animate-in,
+.slide-in-up.animate-in,
+.slide-in-down.animate-in,
+.fade-in.animate-in,
+.zoom-in.animate-in,
+.rotate-in.animate-in,
+.bounce-in.animate-in {
+  opacity: 1;
+  transform: translateX(0) translateY(0) scale(1) rotate(0deg);
+}
+
+/* Staggered animations */
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
+.stagger-5 { transition-delay: 0.5s; }
+.stagger-6 { transition-delay: 0.6s; }
+
+/* Utility classes */
+.text-primary { color: var(--glimmer-white); }
+.text-secondary { color: var(--stone-grey); }
+.text-accent { color: var(--holo-cyan); }
+.text-accent-2 { color: var(--luminous-lime); }
+
+.bg-primary { background: var(--deep-biome-dark); }
+.bg-secondary { background: var(--forest-canopy); }
+
+/* Grid and spacing utilities */
+.spacing-8 { margin: 0.5rem; }
+.spacing-16 { margin: 1rem; }
+.spacing-24 { margin: 1.5rem; }
+.spacing-32 { margin: 2rem; }
